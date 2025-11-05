@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Παρατηρητικότητα - Βυζαντινό Σχολείο</title>
+<style>
+  body {
+    font-family: "DejaVu Sans", sans-serif;
+    background-color: #f8f1de;
+    background-size: cover;
+    text-align: center;
+    color: #3b2e1a;
+    margin: 0;
+    padding: 0;
+  }
+
+  .question-box {
+    background: rgba(255, 255, 240, 0.95);
+    border: 3px solid #c2a974;
+    border-radius: 20px;
+    padding: 40px;
+    display: inline-block;
+    max-width: 800px;
+    width: 80%;
+    margin-top: 10vh;
+    box-shadow: 0 0 10px rgba(100, 80, 40, 0.3);
+  }
+
+  #question {
+    font-size: 1.6em;
+    margin-bottom: 30px;
+  }
+
+  button {
+    background-color: #d6b66d;
+    color: #3b2e1a;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    margin: 12px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 60%;
+  }
+
+  button:hover {
+    background-color: #e1c27d;
+  }
+
+  #score-box {
+    font-size: 1.8em;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Παρατηρητικότητα: Το Βυζαντινό Σχολείο</h1>
+
+<div id="quiz">
+  <div class="question-box">
+    <p id="question"></p>
+    <div id="options"></div>
+  </div>
+  <div id="score-box"></div>
+</div>
+
+<script>
+const questions = [
+  {q: "Πόσα παιδιά κάθονται;", options: ["Τρία", "Τέσσερα", "Πέντε"], correct: 2},
+  {q: "Τι κρατά ο γραμματιστής;", options: ["Ράβδο", "Μελανοδοχείο", "Ψαλτήρι"], correct: 2},
+  {q: "Πόσοι μαθητές γράφουν σε περγαμηνή;", options: ["Ένας", "Κανένας", "Δύο"], correct: 0},
+  {q: "Πόσοι μαθητές γράφουν σε πινακίδες;", options: ["Δύο", "Τρεις", "Τέσσερις"], correct: 1},
+  {q: "Πόσοι μαρσίποι υπάρχουν;", options: ["Ένας", "Δύο", "Κανένας"], correct: 0},
+  {q: "Πόσοι σκίμποδες υπάρχουν;", options: ["Ένας", "Δύο", "Τρεις"], correct: 1},
+  {q: "Πόσα αναλόγια υπάρχουν;", options: ["Ένα", "Δύο", "Κανένα"], correct: 0},
+  {q: "Πόσα παιδιά φορούν σανδάλια;", options: ["Ένα", "Δύο", "Τρία"], correct: 2},
+  {q: "Πόσα παιδιά είναι ξυπόλυτα;", options: ["Ένα", "Δύο", "Τρία"], correct: 1},
+  {q: "Τι κάνει ο πρώτος μαθητής δεξιά;", options: ["Σβήνει την πλάκα του", "Διαβάζει δυνατά", "Κρατάει κύλινδρο"], correct: 0}
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  if (current < questions.length) {
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (i === q.correct) score += 10;
+        current++;
+        showQuestion();
+      };
+      opts.appendChild(btn);
+    });
+  } else {
+    document.querySelector(".question-box").style.display = "none";
+    document.getElementById("score-box").innerHTML =
+      `<p>Το σκορ σου: ${score}/100</p><p>Ξαναπροσπάθησε!</p>`;
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
